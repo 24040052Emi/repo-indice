@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora estilo Matrix</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: #00ff00;
+      font-family: monospace;
+      text-align: center;
+    }
+    h1 { margin-top: 20px; }
+    form { margin-top: 20px; }
+    input, button {
+      background: black;
+      color: #00ff00;
+      border: 1px solid #00ff00;
+      padding: 6px;
+      margin: 4px;
+    }
+    input[readonly] {
+      background: #111;
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+  <h1>Calculadora — Matrix</h1>
+  <form name="form1" onsubmit="return false;">
+    <input type="number" name="num1" placeholder="Lado/Base">
+    <input type="number" name="num2" placeholder="Altura (opcional)">
+    <button type="button" onclick="calcularArea()">Calcular</button>
+    <button type="button" onclick="borrar()">Borrar</button><br>
+    <input type="text" name="resultado" readonly placeholder="Resultado">
+  </form>
+
+  <script>
+    // Fondo efecto Matrix
+    const c = document.getElementById("matrix");
+    const ctx = c.getContext("2d");
+    c.height = window.innerHeight;
+    c.width = window.innerWidth;
+    const letters = "01";
+    const fontSize = 14;
+    const columns = c.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+    function draw() {
+      ctx.fillStyle = "rgba(0,0,0,0.05)";
+      ctx.fillRect(0,0,c.width,c.height);
+      ctx.fillStyle = "#0f0";
+      ctx.font = fontSize + "px monospace";
+      for(let i=0;i<drops.length;i++) {
+        const text = letters.charAt(Math.floor(Math.random()*letters.length));
+        ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+        if(drops[i]*fontSize > c.height && Math.random()>0.975) drops[i]=0;
+        drops[i]++;
+      }
+    }
+    setInterval(draw,33);
+
+    // Funciones
+    function calcularArea(){
+      const f = document.forms['form1'];
+      const a = parseFloat(f.num1.value);
+      const b = parseFloat(f.num2.value);
+      if(isNaN(a)) { alert('Ingresa al menos un número'); return; }
+      let area = isNaN(b) ? a*a : a*b;
+      f.resultado.value = area;
+    }
+    function borrar(){
+      const f = document.forms['form1'];
+      f.num1.value = '';
+      f.num2.value = '';
+      f.resultado.value = '';
+    }
+  </script>
+</body>
+</html>

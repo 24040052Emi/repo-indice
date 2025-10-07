@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Halo</title>
+  <style>
+    /* Diseño estilo Halo */
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #0a0a0a;
+      color: #00ffff;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      padding: 15px;
+      background: linear-gradient(90deg, #001f33, #003366);
+      border-bottom: 2px solid #00ffff;
+    }
+
+    button {
+      background-color: #001f33;
+      color: #00ffff;
+      border: 2px solid #00ffff;
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #00ffff;
+      color: #001f33;
+      box-shadow: 0 0 10px #00ffff;
+    }
+
+    iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background-color: #0a0a0a;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <button onclick="cargarPagina('inicio')">Inicio</button>
+    <button onclick="cargarPagina('nomin.html')">Nómina</button>
+    <button onclick="cargarPagina('minicalculadora.html')">Calculadora</button>
+    <button onclick="cargarPagina('cuadrado2.html')">Cuadrado</button>
+  </header>
+
+  <iframe id="contenido" srcdoc="<h2 style='color:#00ffff;text-align:center;margin-top:20vh;'>Bienvenido al Panel Halo</h2>"></iframe>
+
+  <script>
+    const iframe = document.getElementById('contenido');
+
+    function cargarPagina(pagina) {
+      if (pagina === 'inicio') {
+        // Mostrar mensaje de inicio
+        iframe.srcdoc = "<h2 style='color:#00ffff;text-align:center;margin-top:20vh;'>Bienvenido al Panel Halo</h2>";
+        iframe.removeAttribute('src');
+      } else {
+        // Cargar página externa
+        iframe.srcdoc = ""; // limpiar contenido anterior
+        iframe.src = pagina;
+      }
+    }
+  </script>
+
+</body>
+</html>
